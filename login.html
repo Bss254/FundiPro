@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login | FundiPro</title>
+<meta name="description" content="Log in to your FundiPro account to track your application and manage your profile.">
+<meta property="og:title" content="Login | FundiPro">
+<meta property="og:description" content="Log in to your FundiPro account.">
+<meta property="og:image" content="images/5-safety-gear.jpg">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container">
+  <div id="backend-notice"></div>
+  <form class="card auth-card" id="login-form" novalidate>
+    <h1 style="font-size:1.6rem;margin:0">Log in</h1>
+    <p class="muted" style="margin:0">Fundis: track your application and manage your profile.</p>
+    <div class="field"><label for="email">Email address</label><input class="input" id="email" type="email" autocomplete="email" inputmode="email" required><p class="err" id="e-email"></p></div>
+    <div class="field"><label for="password">Password</label><input class="input" id="password" type="password" autocomplete="current-password" required><p class="err" id="e-password"></p></div>
+    <p class="err err--block" id="e-form" role="alert"></p>
+    <button class="btn btn--primary btn--lg" type="submit" id="btn-login">Log in</button>
+    <p class="small" style="margin:0"><a href="#" id="show-forgot">Forgot your password?</a></p>
+    <p class="small muted" style="margin:0">New fundi? <a href="register.html">Register here</a></p>
+  </form>
+
+  <form class="card auth-card" id="forgot-form" novalidate hidden>
+    <h1 style="font-size:1.6rem;margin:0">Reset your password</h1>
+    <p class="muted" style="margin:0">Enter your email and we will send you a reset link.</p>
+    <div class="field"><label for="f-email">Email address</label><input class="input" id="f-email" type="email" autocomplete="email" inputmode="email" required><p class="err" id="e-f-email"></p></div>
+    <p class="err err--block" id="e-forgot" role="alert"></p>
+    <p class="status" id="forgot-ok" role="status"></p>
+    <button class="btn btn--primary btn--lg" type="submit" id="btn-forgot">Send reset link</button>
+    <p class="small" style="margin:0"><a href="#" id="show-login">Back to login</a></p>
+  </form>
+</main>
+<footer id="site-footer"></footer>
+<script type="module" src="js/page-login.js"></script>
+</body>
+</html>

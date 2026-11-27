@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Register as a Fundi | FundiPro</title>
+<meta name="description" content="Register your fundi profile on FundiPro for free. Submit your details for verification and get found by customers in Kakamega and Bungoma.">
+<meta property="og:title" content="Register as a Fundi | FundiPro">
+<meta property="og:description" content="Create your free fundi profile and get verified.">
+<meta property="og:image" content="images/7-electrical-install.jpg">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+  <section class="page-head"><div class="container"><h1>Register as a Fundi</h1><p>Free to apply. Our team reviews every application before a profile goes public.</p></div></section>
+  <div class="container wizard">
+    <div id="backend-notice"></div>
+    <div id="done" class="card wizard__done" hidden>
+      <div class="state__icon" aria-hidden="true">✅</div>
+      <h2>Application submitted</h2>
+      <p>Your reference number is</p>
+      <p class="refno" id="ref-no"></p>
+      <p><strong>Submitting does not mean you are verified.</strong> Our team will review your details and documents. You will get a notification at each stage, and your profile appears publicly only after verification.</p>
+      <a class="btn btn--primary" href="dashboard.html">Go to my dashboard</a>
+    </div>
+    <div id="confirm-email" class="card wizard__done" hidden>
+      <div class="state__icon" aria-hidden="true">📧</div>
+      <h2>Confirm your email</h2>
+      <p>Your account was created. Open the link we sent to <strong id="confirm-addr"></strong>, then log in. Your application is only submitted once you are logged in and finish registration.</p>
+      <a class="btn btn--primary" href="login.html">Go to login</a>
+    </div>
+
+    <form id="wizard" class="card wizard__card" novalidate autocomplete="on">
+      <ol class="progress" id="progress" aria-label="Registration progress">
+        <li>Personal</li><li>Services</li><li>Location</li><li>Verification</li><li>Review</li>
+      </ol>
+      <p class="small muted" id="step-label" aria-live="polite"></p>
+
+      <!-- STEP 1 -->
+      <fieldset class="step" data-step="1">
+        <legend>Personal details</legend>
+        <div class="form-grid">
+          <div class="field"><label for="full_name">Full name *</label><input class="input" id="full_name" name="name" autocomplete="name" required><p class="err" id="e-full_name"></p></div>
+          <div class="field"><label for="gender">Gender (optional)</label><select class="input" id="gender"><option value="">Prefer not to say</option><option value="female">Female</option><option value="male">Male</option><option value="other">Other</option></select></div>
+          <div class="field"><label for="email">Email address *</label><input class="input" id="email" type="email" autocomplete="email" inputmode="email" required><p class="err" id="e-email"></p></div>
+          <div class="field"><label for="phone_number">Phone number *</label><input class="input" id="phone_number" type="tel" autocomplete="tel" inputmode="tel" placeholder="0712 345 678" required><p class="hint">Customers will call this number.</p><p class="err" id="e-phone_number"></p></div>
+          <div class="field"><label for="whatsapp_number">WhatsApp number *</label><input class="input" id="whatsapp_number" type="tel" inputmode="tel" placeholder="0712 345 678"><label class="check small"><input type="checkbox" id="wa_same" checked> Same as phone number</label><p class="err" id="e-whatsapp_number"></p></div>
+          <div class="field"><label for="avatar">Profile photograph *</label><input class="input" id="avatar" type="file" accept="image/jpeg,image/png,image/webp" data-capture="1"><p class="hint">A clear photo of your face. JPG or PNG, up to 5 MB. If the picker does not open, try Take photo, or open this page in your phone's browser.</p><p class="err" id="e-avatar"></p></div>
+          <div class="field"><label for="password">Password *</label><input class="input" id="password" type="password" autocomplete="new-password" minlength="8" required><p class="hint">At least 8 characters, with a letter and a number.</p><p class="err" id="e-password"></p></div>
+          <div class="field"><label for="confirm_password">Confirm password *</label><input class="input" id="confirm_password" type="password" autocomplete="new-password" required><p class="err" id="e-confirm_password"></p></div>
+        </div>
+      </fieldset>
+
+      <!-- STEP 2 -->
+      <fieldset class="step" data-step="2" hidden>
+        <legend>Services and experience</legend>
+        <div class="form-grid">
+          <div class="field"><label for="business_name">Business name (optional)</label><input class="input" id="business_name" autocomplete="organization"></div>
+          <div class="field"><label for="main_category">Main service *</label><select class="input" id="main_category"></select><p class="err" id="e-main_category"></p></div>
+          <div class="field"><label for="years_experience">Years of experience *</label><input class="input" id="years_experience" type="number" min="0" max="70" inputmode="numeric"><p class="err" id="e-years_experience"></p></div>
+          <div class="field field--full"><label>Additional services (up to 5)</label><div class="checks" id="extra-cats"></div></div>
+          <div class="field field--full"><label for="description">Describe your services *</label><textarea class="input" id="description" rows="5" maxlength="2000" placeholder="What work do you do, what tools or materials do you use, and what makes you reliable?"></textarea><p class="hint"><span id="desc-count">0</span>/2000 (minimum 30)</p><p class="err" id="e-description"></p></div>
+          <div class="field field--full"><label for="portfolio">Previous work photos (optional, up to 6)</label><input class="input" id="portfolio" type="file" accept="image/jpeg,image/png,image/webp" multiple><p class="hint">Photos of jobs you completed. These appear on your public profile after verification.</p><p class="err" id="e-portfolio"></p></div>
+        </div>
+      </fieldset>
+
+      <!-- STEP 3 -->
+      <fieldset class="step" data-step="3" hidden>
+        <legend>Where do you work?</legend>
+        <div class="form-grid">
+          <div class="field"><label for="county">County *</label><select class="input" id="county"></select><p class="err" id="e-county"></p></div>
+          <div class="field"><label for="town">Town *</label><select class="input" id="town" disabled></select><p class="err" id="e-town"></p></div>
+          <div class="field field--full"><label for="locality">Estate, village or locality *</label><input class="input" id="locality" list="locality-list" autocomplete="off" placeholder="e.g. Milimani, Lurambi, Khalaba"><datalist id="locality-list"></datalist><p class="hint">Only your general area is shown publicly. Never enter your house address.</p><p class="err" id="e-locality"></p></div>
+          <div class="field field--full"><label>Other areas you can travel to</label><div class="checks" id="areas"></div></div>
+        </div>
+      </fieldset>
+
+      <!-- STEP 4 -->
+      <fieldset class="step" data-step="4" hidden>
+        <legend>Verification documents</legend>
+        <p class="notice">These are private. Only the FundiPro review team can see them, and they are never shown on your public profile.</p>
+        <div class="form-grid">
+          <div class="field"><label for="id_type">Identity document type *</label><select class="input" id="id_type"><option value="national_id">National ID</option><option value="passport">Passport</option><option value="alien_id">Alien ID</option><option value="other">Other approved ID</option></select></div>
+          <div class="field"><label for="id_number">Document number *</label><input class="input" id="id_number" inputmode="text" autocomplete="off"><p class="err" id="e-id_number"></p></div>
+          <div class="field field--full"><label for="id_doc">Photo or scan of your identity document *</label><input class="input" id="id_doc" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"><p class="hint">Show the front clearly. JPG, PNG or PDF, up to 8 MB.</p><p class="err" id="e-id_doc"></p></div>
+          <div class="field field--full"><label for="certs">Certificates or trade qualifications (optional)</label><input class="input" id="certs" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" multiple><p class="err" id="e-certs"></p></div>
+          <div class="field field--full"><label for="evidence">Other evidence of work or experience (optional)</label><input class="input" id="evidence" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" multiple><p class="err" id="e-evidence"></p></div>
+        </div>
+      </fieldset>
+
+      <!-- STEP 5 -->
+      <fieldset class="step" data-step="5" hidden>
+        <legend>Review and submit</legend>
+        <dl class="summary" id="summary"></dl>
+        <p class="notice">Submitting this application does <strong>not</strong> make you verified. Our team will review it first and may ask you for more information.</p>
+        <label class="check"><input type="checkbox" id="agree"> <span>I confirm the details and documents are mine and true, and I accept the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+        <p class="err" id="e-agree"></p>
+        <p class="err err--block" id="e-submit" role="alert"></p>
+        <p class="status" id="upload-status" role="status" aria-live="polite"></p>
+      </fieldset>
+
+      <div class="wizard__nav">
+        <button class="btn btn--ghost" type="button" id="btn-back" hidden>Back</button>
+        <button class="btn btn--primary" type="button" id="btn-next">Continue</button>
+        <button class="btn btn--primary" type="submit" id="btn-submit" hidden>Submit application</button>
+      </div>
+      <p class="small muted">Already registered? <a href="login.html">Log in</a></p>
+    </form>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+<script type="module" src="js/page-register.js"></script>
+</body>
+</html>

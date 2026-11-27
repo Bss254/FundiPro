@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FundiPro Admin</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin">
+<!-- Hiding this page is only a convenience. Access is enforced by Supabase Auth, the role stored in the database and Row Level Security. -->
+<main id="gate" class="gate" hidden>
+  <form class="card auth-card" id="admin-login" novalidate>
+    <a class="logo" href="../index.html"><span class="logo__mark" aria-hidden="true">F</span><span>Fundi<b>Pro</b></span></a>
+    <h1 style="font-size:1.4rem;margin:0">Administrator sign in</h1>
+    <div id="gate-notice"></div>
+    <div class="field"><label for="a-email">Admin email</label><input class="input" id="a-email" type="email" autocomplete="username" inputmode="email" required><p class="err" id="e-a-email"></p></div>
+    <div class="field"><label for="a-password">Password</label><input class="input" id="a-password" type="password" autocomplete="current-password" required><p class="err" id="e-a-password"></p></div>
+    <p class="err err--block" id="e-a-form" role="alert"></p>
+    <button class="btn btn--primary btn--lg" type="submit" id="a-submit">Sign in</button>
+    <p class="small muted" style="margin:0">Administrator accounts are created by the development team. There is no public sign-up.</p>
+  </form>
+</main>
+
+<div id="shell" class="shell" hidden>
+  <header class="shell__top">
+    <a class="logo logo--light" href="#overview"><span class="logo__mark" aria-hidden="true">F</span><span>Fundi<b>Pro</b></span><span class="shell__tag">Admin</span></a>
+    <div class="shell__user"><span id="who" class="small"></span><button class="btn btn--ghost btn--sm" id="a-logout" type="button">Sign out</button></div>
+  </header>
+  <nav class="shell__nav" id="nav" aria-label="Admin sections">
+    <a href="#overview" data-r="overview">Overview</a>
+    <a href="#applications" data-r="applications">Applications</a>
+    <a href="#fundis" data-r="fundis">Fundis</a>
+    <a href="#categories" data-r="categories">Categories</a>
+    <a href="#locations" data-r="locations">Locations</a>
+    <a href="#customers" data-r="customers">Customers</a>
+    <a href="#payments" data-r="payments">Payments</a>
+    <a href="#reviews" data-r="reviews">Reviews</a>
+    <a href="#messages" data-r="messages">Messages</a>
+    <a href="#notifications" data-r="notifications">Notifications</a>
+    <a href="#activity" data-r="activity">Activity log</a>
+    <a href="#account" data-r="account">My account</a>
+  </nav>
+  <main class="shell__main"><div id="view" aria-live="polite"></div></main>
+</div>
+<div id="toast-root" aria-live="polite"></div>
+<script type="module" src="../js/admin/app.js"></script>
+</body>
+</html>

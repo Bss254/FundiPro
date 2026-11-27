@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FundiPro | Find a Fundi. Get It Done. Plumbers, Electricians &amp; More in Kenya</title>
+<meta name="description" content="Find trusted, verified fundis near you in Kakamega, Bungoma and Kitale: plumbers, electricians, masons, mechanics and more. Call or WhatsApp them directly.">
+<meta name="theme-color" content="#0b1f4b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FundiPro">
+<meta property="og:title" content="FundiPro | Find a Fundi. Get It Done.">
+<meta property="og:description" content="Find trusted, verified fundis near you in Kakamega, Bungoma and Kitale.">
+<meta property="og:image" content="images/kakamega-aerial.jpg">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Now live in Kakamega, Bungoma &amp; Kitale</span>
+      <h1>Find Trusted Fundis Near You</h1>
+      <p class="lead">Discover skilled professionals for home repairs, construction, maintenance and more. Browse verified fundis in your area and contact them directly by phone or WhatsApp.</p>
+      <form class="search" id="hero-search" action="find-a-fundi.html" method="get" role="search">
+        <div class="field"><label for="h-category">Service</label><select class="input" id="h-category" name="category"><option value="">All services</option></select></div>
+        <div class="field"><label for="h-county">County</label><select class="input" id="h-county" name="county"><option value="">All counties</option></select></div>
+        <div class="field"><label for="h-town">Town / location</label><select class="input" id="h-town" name="town" disabled><option value="">Select a county first</option></select></div>
+        <button class="btn btn--primary btn--lg" type="submit">Search</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section__row section__head"><div><h2>Popular services</h2><p>Pick a trade to see verified fundis near you.</p></div>
+        <a class="btn btn--ghost btn--sm" href="categories.html">All categories</a></div>
+      <div class="grid grid--photo" id="popular"></div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container">
+      <div class="section__row section__head"><div><h2>Featured verified fundis</h2><p>Professionals whose identity and credentials we have checked.</p></div>
+        <a class="btn btn--ghost btn--sm" href="find-a-fundi.html">Browse all</a></div>
+      <div class="grid grid--fundis" id="featured" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="section__head"><h2>How FundiPro works</h2><p>Getting a job done takes three simple steps.</p></div>
+      <div class="steps">
+        <div class="card step"><h3>Search for a service</h3><p>Choose the trade you need and your county or town.</p></div>
+        <div class="card step"><h3>Choose a fundi</h3><p>Compare verified profiles, skills, locations and reviews.</p></div>
+        <div class="card step"><h3>Contact and arrange the job</h3><p>Call or WhatsApp the fundi directly and agree on the work and price.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container why">
+      <div class="why__img"><img src="images/water-works-crew.jpg" alt="A crew in hard hats and safety vests installing a water main" loading="lazy" width="736" height="981"></div>
+      <div>
+        <h2>Why choose FundiPro</h2>
+        <ul class="why__list">
+          <li><span class="ico" aria-hidden="true">✅</span><div><b>Verified professionals</b>Every listed fundi is reviewed by our team before appearing publicly.</div></li>
+          <li><span class="ico" aria-hidden="true">📍</span><div><b>Location-based discovery</b>Find fundis in your county, town or neighbourhood.</div></li>
+          <li><span class="ico" aria-hidden="true">💬</span><div><b>Direct communication</b>Call or WhatsApp the fundi yourself. No middlemen.</div></li>
+          <li><span class="ico" aria-hidden="true">🧰</span><div><b>Multiple service categories</b>From plumbing and wiring to solar, CCTV and phone repair.</div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta">
+        <div class="cta__body">
+          <h2>Are you a fundi? Get found by customers.</h2>
+          <p>Create your free FundiPro profile, submit your details for verification and start receiving calls and WhatsApp messages from people near you.</p>
+          <a class="btn btn--light btn--lg" href="register.html">Register as a Fundi</a>
+        </div>
+        <div class="cta__img" role="img" aria-label="Copper figure of a fundi with a hard hat, spanner and screwdriver" style="background-image:url('images/fundi-icon.jpg')"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+<script type="module" src="js/home.js"></script>
+</body>
+</html>
